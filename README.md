@@ -23,14 +23,21 @@ texte-bilingue-une-page/
   de-ente-et-essentia-bilingue-une-page.pdf  PDF compilé par GitHub Actions
   de-ente-et-essentia-bilingue-une-page.md   même contenu en Markdown (un tableau par chapitre)
   README.md                          mise en page, rapports avec l'édition en vis-à-vis
+livre/
+  de-ente-et-essentia-livre-a-imprimer.pdf  le livre complet à imprimer (17 × 24 cm, 52 pages) : pages liminaires, table, index, colophon
+  de-ente-et-essentia-livre-a-imprimer.typ  source Typst (généré par scripts/construire_livre.py)
+  README.md                          contenu, mise en page, impression
 scripts/
   typ_vers_md.py                 .typ accentué → .md
   typ_bilingue_vers_md.py        .typ en vis-à-vis → .md
   typ_bilingue_une_page_vers_md.py, construire_bilingue_une_page.py, verifier_bilingue_une_page.py
                                  fabrication et contrôle de l'édition sur une page
+  gabarit_livre.typ, construire_livre.py, verifier_livre.py
+                                 fabrication et contrôle du livre à imprimer
 .github/workflows/pdf.yml                    compile le .typ accentué en PDF
 .github/workflows/pdf-bilingue.yml           compile le .typ en vis-à-vis en PDF
 .github/workflows/pdf-bilingue-une-page.yml  compile le .typ sur une page en PDF
+.github/workflows/pdf-livre.yml              compile le .typ du livre à imprimer en PDF
 ```
 
 ## Le texte accentué
@@ -56,6 +63,7 @@ Le traité entier (*Prooemium* et chapitres 1 à 6), avec les mêmes mots, les m
 
 - **En vis-à-vis** (`texte-bilingue/`). Français sur les pages paires, latin accentué sur les pages impaires. Voir `texte-bilingue/README.md`.
 - **Sur une même page** (`texte-bilingue-une-page/`). Français à gauche, latin à droite, chaque paragraphe français commençant à la hauteur de son pendant latin. Le texte (60 paragraphes, notes, *Notae* et *Fons*) est celui de l'édition en vis-à-vis, déjà corrigé « commence par » au prologue (PR #6). Voir `texte-bilingue-une-page/README.md`.
+- **Le livre à imprimer** (`livre/`). Le même texte bilingue sur une même page, mais en livre complet : format 17 × 24 cm, pages liminaires, table des matières, index, colophon. C'est le fichier à imprimer, pas seulement le corps du texte. Voir `livre/README.md`.
 
 ## Licences
 
