@@ -1,6 +1,6 @@
 # Thomas d'Aquin, *De ente et essentia* : texte original et texte accentué
 
-Ce dépôt contient le *De ente et essentia* de Thomas d'Aquin sous deux formes : le texte latin d'origine (Corpus Thomisticum) et le même texte, en entier, avec macrons et accent tonique.
+Ce dépôt contient le *De ente et essentia* de Thomas d'Aquin sous plusieurs formes : le texte latin d'origine (Corpus Thomisticum), le même texte en entier avec macrons et accent tonique, et deux mises en page bilingues (traduction française d'Alain Blachair, 2005) : l'une en vis-à-vis (une langue par page), l'autre avec les deux colonnes sur la même page.
 
 ## Structure
 
@@ -13,9 +13,24 @@ texte-accentue/
   de-ente-et-essentia.pdf        PDF compilé automatiquement par GitHub Actions
   de-ente-et-essentia.md         même contenu en Markdown (généré depuis le .typ)
   README.md                      méthode et décisions (mots non accentués, conflits, notes)
+texte-bilingue/
+  de-ente-et-essentia-bilingue.typ   édition en vis-à-vis (français page gauche, latin page droite)
+  de-ente-et-essentia-bilingue.pdf   PDF compilé par GitHub Actions
+  de-ente-et-essentia-bilingue.md    même contenu en Markdown
+  README.md                          source, alignement, notes, contrôles
+texte-bilingue-une-page/
+  de-ente-et-essentia-bilingue-une-page.typ  même texte, deux colonnes sur une même page
+  de-ente-et-essentia-bilingue-une-page.pdf  PDF compilé par GitHub Actions
+  de-ente-et-essentia-bilingue-une-page.md   même contenu en Markdown (un tableau par chapitre)
+  README.md                          mise en page, rapports avec l'édition en vis-à-vis
 scripts/
-  typ_vers_md.py                 .typ → .md
-.github/workflows/pdf.yml        compile le .typ en PDF à chaque modification
+  typ_vers_md.py                 .typ accentué → .md
+  typ_bilingue_vers_md.py        .typ en vis-à-vis → .md
+  typ_bilingue_une_page_vers_md.py, construire_bilingue_une_page.py, verifier_bilingue_une_page.py
+                                 fabrication et contrôle de l'édition sur une page
+.github/workflows/pdf.yml                    compile le .typ accentué en PDF
+.github/workflows/pdf-bilingue.yml           compile le .typ en vis-à-vis en PDF
+.github/workflows/pdf-bilingue-une-page.yml  compile le .typ sur une page en PDF
 ```
 
 ## Le texte accentué
@@ -37,7 +52,13 @@ Le traité entier (*Prooemium* et chapitres 1 à 6), avec les mêmes mots, les m
 3. Compiler en local avec `typst compile texte-accentue/de-ente-et-essentia.typ`, ou laisser l'Action produire le PDF.
 4. Ne jamais modifier `texte-original/de-ente-et-essentia.txt`.
 
+## Les éditions bilingues
+
+- **En vis-à-vis** (`texte-bilingue/`). Français sur les pages paires, latin accentué sur les pages impaires. Voir `texte-bilingue/README.md`.
+- **Sur une même page** (`texte-bilingue-une-page/`). Français à gauche, latin à droite, chaque paragraphe français commençant à la hauteur de son pendant latin. Le texte (60 paragraphes, notes, *Notae* et *Fons*) est celui de l'édition en vis-à-vis, déjà corrigé « commence par » au prologue (PR #6). Voir `texte-bilingue-une-page/README.md`.
+
 ## Licences
 
 - Le texte de Thomas d'Aquin est dans le domaine public.
 - L'établissement du texte (Baur 1933, Koch, Busa, Alarcón) est © Fundación Tomás de Aquino (voir `texte-original/README.md`).
+- La traduction française d'Alain Blachair (mars 2005) est reprise de l'édition numérique Docteur angélique (voir `texte-bilingue/README.md`).
