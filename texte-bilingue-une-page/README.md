@@ -14,6 +14,7 @@ C’est la même disposition que l’édition bilingue de la Règle de saint Ben
 - **Chaque paragraphe** de Blachair commence à la même hauteur que le paragraphe latin qui lui correspond (une ligne de grille par paire, qui peut se couper d’une page à l’autre).
 - **Les titres** (Prologue / *Prooemium*, Chapitre / *Caput* 1 à 6) sont centrés sur toute la largeur, au-dessus des deux colonnes.
 - En tête, les *Notes* françaises et les *Notae* latines sont en regard dans un encadré ; à la fin, même chose pour la *Source* et le *Fons*.
+- **Toutes les notes sont en bas de page**, numérotées à la suite ; chacune est donnée sur deux colonnes, en français à gauche et en latin à droite.
 - Le document fait 20 pages.
 
 L’édition en vis-à-vis (`texte-bilingue/`) occupe 29 pages, parce que chaque langue a sa propre page. Ici les deux tiennent sur la même feuille.
@@ -27,12 +28,13 @@ Les 60 paragraphes appariés, les 7 titres, les 6 notes latines et leur traducti
 
 **Coquille du prologue.** La phrase « l’enseignement le plus adapté est celui qui comment par ce qui est le plus facile » a été corrigée en « … celui qui **commence** par ce qui est le plus facile » (le latin a *incipientes*) par la PR #6 (`correction-coquille-commence`), déjà fusionnée dans `main` le 2 décembre 2026 à 10:32 (Europe/Brussels). Cette édition reprend le texte déjà corrigé. Elle ne touche ni à la PR #6 ni à sa branche.
 
-**Seul changement de libellé.** Dans les *Notes* françaises, « page de droite / page de gauche » est devenu « colonne de droite / colonne de gauche », pour correspondre à la nouvelle disposition. Le *Fons* et les notes de bas de page sont inchangés.
+**Seul changement de libellé.** Dans les *Notes* françaises, « page de droite / page de gauche » est devenu « colonne de droite / colonne de gauche », pour correspondre à la nouvelle disposition. Le *Fons* et le texte des notes sont inchangés.
 
 ## Notes
 
-- Les notes latines restent en latin sous le latin, avec le même numéro en exposant.
-- Leur traduction est sous le français de la même ligne, le mot latin en italique en tête. L’appel français n’apparaît qu’à la première occurrence (les appels suivants, notamment les 44 de la note 2, restent côté latin seulement, comme dans `texte-accentue`).
+- Les six notes de l’édition latine sont en bas de page (notes de bas de page Typst), numérotées 1 à 6 dans l’ordre d’apparition.
+- Chaque note est donnée sur deux colonnes : la traduction française à gauche (le mot latin en italique en tête), le latin à droite.
+- Elle est donnée en entier à sa première occurrence ; l’appel est alors placé dans le latin, et aussi dans le français quand le texte français a l’appel. Les occurrences suivantes (notamment les 44 de la note 2) rappellent le même numéro, sans répéter la note.
 - Le détail des six notes est le même que dans `texte-bilingue/README.md`.
 
 ## Fabrication et contrôle
