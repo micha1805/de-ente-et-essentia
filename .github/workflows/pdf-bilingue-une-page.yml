@@ -1,0 +1,23 @@
+name: Compiler texte-bilingue-une-page/de-ente-et-essentia-bilingue-une-page.pdf
+on:
+  push:
+    paths: ['texte-bilingue-une-page/*.typ', '.github/workflows/pdf-bilingue-une-page.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: '0.15.1'
+      - run: typst compile texte-bilingue-une-page/de-ente-et-essentia-bilingue-une-page.typ texte-bilingue-une-page/de-ente-et-essentia-bilingue-une-page.pdf
+      - name: Commit du PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add texte-bilingue-une-page/de-ente-et-essentia-bilingue-une-page.pdf
+          git diff --cached --quiet || git commit -m "de-ente-et-essentia-bilingue-une-page.pdf compilé depuis de-ente-et-essentia-bilingue-une-page.typ"
+          git push
